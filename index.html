@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Profiles </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      color: #333;
+    }
+    .user-card {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .user-header {
+      border-bottom: 1px solid #eee;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+    }
+    .user-header h3 {
+      margin: 0;
+      color: #2c3e50;
+    }
+    .user-header p {
+      margin: 5px 0 0;
+      color: #7f8c8d;
+    }
+    .user-detail {
+      margin: 5px 0;
+      color: #34495e;
+    }
+    .section-title {
+      font-weight: bold;
+      margin-top: 10px;
+      color: #2980b9;
+    }
+    </style>
+</head>
+<body>
+  <h1>User Profiles </h1>
+  <div id="userContainer"></div>
+  <script>
+    fetch('userProfiles.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Fetch error: ' + response.status);
+        return response.json(); 
+      })
+      .then(users => {
+        const container = document.getElementById('userContainer');
+        users.forEach(user => {
+          const userCard = document.createElement('div');
+          userCard.className = 'user-card';
+          userCard.innerHTML = `
+            <div class="user-header">
+              <h3>${user.firstName} ${user.lastName}</h3>
+              <p>Email: ${user.email}</p>
+            </div>
+            <div class="user-detail">Date of Birth: ${user.dateOfBirth}</div>
+            
+            <div class="section-title">Address</div>
+            <div class="user-detail">Street: ${user.address.street}</div>
+            <div class="user-detail">City: ${user.address.city}, ${user.address.state}</div>
+            <div class="user-detail">ZIP Code: ${user.address.zipCode}</div>
+            
+            <div class="section-title">Preferences</div>
+            <div class="user-detail">Theme: ${user.userPreferences.theme}</div>
+            <div class="user-detail">Language: ${user.userPreferences.language}</div>
+            <div class="user-detail">Notifications: ${user.userPreferences.notifications ? 'Enabled' : 'Disabled'}</div>
+            <div class="user-detail">Newsletter Subscription: ${user.userPreferences.subscription ? 'Subscribed' : 'Not Subscribed'}</div>
+          `;
+          container.appendChild(userCard);
+        });
+      })
+      .catch(err => console.error('Fetch error: ' + err.message));
+  </script>
+</body>
+</html>

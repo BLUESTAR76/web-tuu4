@@ -1,0 +1,56 @@
+[
+  {
+    "firstName": "G",
+    "lastName": "GB",
+    "email": "GGB@example.com",
+    "dateOfBirth": "2000-05-15",
+    "userPreferences": {
+      "theme": "red",
+      "language": "Chinese",
+      "notifications": true,
+      "subscription": true 
+    },
+    "address": { 
+      "street": "123 story St",
+      "city": "Beijing",
+      "state": "beijing",
+      "zipCode": "10001"
+    }
+  },
+  {
+    "firstName": "E",
+    "lastName": "At",
+    "email": "eat@example.com",
+    "dateOfBirth": "1995-08-22",
+    "userPreferences": {
+      "theme": "light",
+      "language": "Spanish",
+      "notifications": false,
+      "subscription": false
+    },
+    "address": {
+      "street": "456 Oak Ave",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zipCode": "90001"
+    }
+  },
+  {
+    "firstName": "Li",
+    "lastName": "Wang",
+    "email": "li.wang@example.com",
+    "dateOfBirth": "1988-03-10",
+    "userPreferences": {
+      "theme": "dark",
+      "language": "Chinese",
+      "notifications": true,
+      "subscription": true
+    },
+    "address": {
+      "street": "789 Pine Rd",
+      "city": "San Francisco",
+      "state": "CA",
+      "zipCode": "94103"
+    }
+  }
+]
